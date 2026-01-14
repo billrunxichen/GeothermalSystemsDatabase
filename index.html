@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Geothermal Systems in the U.S. — Interactive Database</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- App -->
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./app.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__title">Geothermal Systems Database</div>
+      <div class="brand__subtitle">Explore projects across the U.S. (GSHP, 4GDHC, 5GDHC)</div>
+    </div>
+
+    <nav class="topbar__nav">
+      <a href="#story">Intro</a>
+      <a href="#explore">Explore</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- STORY / INTRO (ArcGIS StoryMap-style) -->
+    <section id="story" class="story">
+      <div class="story__hero">
+        <h1>What is geothermal heating & cooling?</h1>
+        <p class="lede">
+          Many buildings can heat and cool more efficiently by exchanging heat with the ground
+          (or nearby water) instead of burning fossil fuels on-site. This site introduces the main
+          geothermal system types and lets you explore real U.S. projects on an interactive map.
+        </p>
+        <div class="pillrow">
+          <span class="pill" data-pill="GSHP">GSHP (single-building)</span>
+          <span class="pill" data-pill="4GDHC">4GDHC (district)</span>
+          <span class="pill" data-pill="5GDHC">5GDHC / Thermal Networks</span>
+        </div>
+      </div>
+
+      <div class="story__scrolly">
+        <div class="story__steps" aria-label="Scrolling story steps">
+          <article class="step" data-step="0">
+            <h2>Geothermal ≠ volcano power</h2>
+            <p>
+              Most “geothermal” here means <strong>ground-source heat pumps</strong>: electricity-powered devices that
+              move heat between buildings and the ground. In winter, they pull heat from the ground; in summer,
+              they dump heat back into the ground.
+            </p>
+          </article>
+
+          <article class="step" data-step="1">
+            <h2>GSHP: single-building systems</h2>
+            <p>
+              A single building (or a small set of buildings) connects to a borefield or ground loop on-site.
+              It’s often a straightforward retrofit for a school, office, or multifamily building.
+            </p>
+          </article>
+
+          <article class="step" data-step="2">
+            <h2>District geothermal: 4th generation</h2>
+            <p>
+              <strong>4GDHC</strong> commonly uses a campus-scale energy station and distribution network to share
+              heating and cooling across many buildings, often replacing older steam/hot-water systems.
+            </p>
+          </article>
+
+          <article class="step" data-step="3">
+            <h2>Thermal Networks: 5th generation</h2>
+            <p>
+              <strong>5GDHC</strong> (often called Thermal Energy Networks / Networked Geothermal) circulates water in
+              an ambient loop. Buildings use heat pumps to “boost” temperatures for heating or to reject heat for cooling.
+              This can enable electrification at neighborhood scale.
+            </p>
+          </article>
+
+          <article class="step" data-step="4">
+            <h2>Now explore projects</h2>
+            <p>
+              Use filters to find projects by system type, status, and site type. Click a map marker to open a
+              project card with details, funding notes, and links to sources.
+            </p>
+            <a class="cta" href="#explore">Jump to the map ↓</a>
+          </article>
+        </div>
+
+        <div class="story__viz" aria-label="Story visualization">
+          <div class="story__vizInner">
+            <div class="viz__title">How the ground loop is used</div>
+            <div class="viz__diagram" id="miniDiagram" role="img" aria-label="Simple geothermal diagram">
+              <div class="diag diag--building">
+                <div class="diag__label">Building(s)</div>
+                <div class="diag__row">
+                  <div class="chip chip--heat">Heat pump</div>
+                  <div class="arrow">↔</div>
+                  <div class="chip chip--loop">Ground loop</div>
+                </div>
+              </div>
+              <div class="diag diag--ground">
+                <div class="diag__label">Ground / water resource</div>
+                <div class="diag__groundbar"></div>
+              </div>
+            </div>
+            <div class="viz__caption" id="vizCaption">
+              Scroll the story to see system types; the diagram updates.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE (Offshore Wind Hub-style: map + side panel) -->
+    <section id="explore" class="explore">
+      <div class="explore__controls">
+        <h2>Explore the database</h2>
+
+        <div class="controlGroup">
+          <label for="q">Search</label>
+          <input id="q" type="search" placeholder="Project, city, state…" />
+        </div>
+
+        <div class="controlGroup">
+          <label>System type</label>
+          <div class="checkRow">
+            <label><input type="checkbox" class="f-system" value="GSHP" checked /> GSHP</label>
+            <label><input type="checkbox" class="f-system" value="4GDHC" checked /> 4GDHC</label>
+            <label><input type="checkbox" class="f-system" value="5GDHC" checked /> 5GDHC</label>
+            <label><input type="checkbox" class="f-system" value="GDH" checked /> GDH (direct-use district heating)</label>
+          </div>
+        </div>
+
+        <div class="controlGroup">
+          <label for="status">Project status</label>
+          <select id="status">
+            <option value="ALL">All</option>
+            <option value="Operating">Operating</option>
+            <option value="Under Construction">Under Construction</option>
+            <option value="Design Phase">Design Phase</option>
+            <option value="Planned">Planned</option>
+            <option value="Decommissioned">Decommissioned</option>
+            <option value="Unknown">Unknown</option>
+          </select>
+        </div>
+
+        <div class="controlGroup">
+          <label for="siteType">Site type</label>
+          <select id="siteType">
+            <option value="ALL">All</option>
+          </select>
+        </div>
+
+        <div class="stats" aria-label="Summary statistics">
+          <div class="stat">
+            <div class="stat__num" id="statCount">—</div>
+            <div class="stat__label">projects shown</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" id="statStates">—</div>
+            <div class="stat__label">states</div>
+          </div>
+        </div>
+
+        <button class="btn" id="reset">Reset filters</button>
+        <p class="hint">
+          Tip: if you’re missing markers, add <code>lat</code> and <code>lon</code> to more projects in <code>data/projects.json</code>.
+        </p>
+      </div>
+
+      <div class="explore__mapWrap">
+        <div id="map" class="map" aria-label="Interactive map"></div>
+        <div class="panel" id="panel" aria-label="Project details panel">
+          <div class="panel__empty">
+            <h3>Click a project</h3>
+            <p>Project details, funding notes, emissions impacts, and source links will appear here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About this database</h2>
+      <p>
+        This prototype is designed to be easy for future teams to update: the map is driven by a single JSON file
+        (<code>data/projects.json</code>). You can add projects, edit fields, and publish updates without changing code.
+      </p>
+      <p class="about__note">
+        Data fields reflect the IAP Geothermal Systems Database spreadsheet / PDF export.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Prototype template — Leaflet + vanilla JS.</div>
+  </footer>
+</body>
+</html>
