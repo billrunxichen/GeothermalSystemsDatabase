@@ -1,0 +1,158 @@
+{
+  "projects": [
+    {
+      "id": "ball-state",
+      "projectName": "Ball State University",
+      "state": "Indiana",
+      "city": "Muncie",
+      "system": "4GDHC",
+      "status": "Operating",
+      "siteType": "College campus",
+      "size": "50 buildings, 5.6M sq ft",
+      "users": "Mixed",
+      "ownership": "Private",
+      "funding": "State of Indiana + U.S. DOE (Recovery Act)",
+      "emissions": "Offsets ~36,000 tons coal/year; reported 75,000 tons CO2 reduction (over half campus footprint).",
+      "notes": "District energy stations with heat pumps; faced demand-estimation challenges (cooling-dominated).",
+      "lat": 40.1989,
+      "lon": -85.4096,
+      "sources": [
+        {
+          "url": "https://www.bsu.edu/about/administrativeoffices/sustainability/geothermal"
+        }
+      ]
+    },
+    {
+      "id": "carleton",
+      "projectName": "Carleton College",
+      "state": "Minnesota",
+      "city": "Northfield",
+      "system": "4GDHC",
+      "status": "Operating",
+      "siteType": "College campus",
+      "size": "20 buildings",
+      "users": "Private institution",
+      "ownership": "University/College",
+      "funding": "Unknown",
+      "emissions": "Reported 70% reduction in natural gas consumption; scope 1+2 emissions decreased by ~71% vs baseline year in reporting.",
+      "notes": "Energy station with ~800-ton heat pump; multiple borefields; ~60 miles of piping (as reported).",
+      "lat": 44.4619,
+      "lon": -93.1566,
+      "sources": [
+        {
+          "url": "https://www.carleton.edu/sustainability/"
+        }
+      ]
+    },
+    {
+      "id": "colorado-mesa",
+      "projectName": "Colorado Mesa University",
+      "state": "Colorado",
+      "city": "Grand Junction",
+      "system": "5GDHC",
+      "status": "Operating",
+      "siteType": "College campus",
+      "size": "16 buildings, 1.2M sq ft",
+      "users": "Mixed",
+      "ownership": "Campus owned",
+      "funding": "University capital + grants (incl. state support)",
+      "emissions": "Reported reduced 17,742 metric tons CO2/year; saved ~705,986 therms natural gas/year.",
+      "notes": "Central loop ~2.5 miles; multiple borefields; cooling towers and boilers as backup (as reported).",
+      "lat": 39.069,
+      "lon": -108.5506,
+      "sources": [
+        {
+          "url": "https://www.coloradomesa.edu/"
+        }
+      ]
+    },
+    {
+      "id": "union-station-ct",
+      "projectName": "Union Station Area Thermal Energy Network",
+      "state": "Connecticut",
+      "city": "New Haven",
+      "system": "5GDHC",
+      "status": "Design Phase",
+      "siteType": "Mixed (commercial + residential)",
+      "size": "Train station + ~100 affordable housing units (planned)",
+      "users": "Mixed",
+      "ownership": "Municipal",
+      "funding": "EPA Climate Pollution Reduction Grant (reported)",
+      "emissions": "Unknown",
+      "notes": "Construction anticipated 2026\u20132028 (as reported).",
+      "lat": 41.2985,
+      "lon": -72.9264,
+      "sources": [
+        {
+          "url": "https://portal.ct.gov/DEEP"
+        }
+      ]
+    },
+    {
+      "id": "west-union-ia",
+      "projectName": "West Union Downtown / Green Streetscapes",
+      "state": "Iowa",
+      "city": "West Union",
+      "system": "5GDHC",
+      "status": "Operating",
+      "siteType": "Community",
+      "size": "12 buildings",
+      "users": "Commercial + residential (mixed)",
+      "ownership": "Municipality owned (co-op utility; operator varies)",
+      "funding": "DOE, HUD CDBG, EPA, USDA REAP, utility incentives (as reported)",
+      "emissions": "Decreased natural gas usage (exact GHG not provided).",
+      "notes": "Includes pricing model (hookups + per-ton fees) and plans for expansion.",
+      "lat": 42.9647,
+      "lon": -91.8088,
+      "sources": [
+        {
+          "url": "https://www.cityofwestunion.com/"
+        }
+      ]
+    },
+    {
+      "id": "whisper-valley",
+      "projectName": "Whisper Valley",
+      "state": "Texas",
+      "city": "Austin",
+      "system": "5GDHC",
+      "status": "Operating",
+      "siteType": "Community",
+      "size": "800+ homes connected (planned expansion)",
+      "users": "Mixed",
+      "ownership": "Private",
+      "funding": "Private investment / green infrastructure financing (as reported)",
+      "emissions": "Unknown",
+      "notes": "Neighborhood-scale thermal network with per-home heat pumps; subscription fee reported ($/month).",
+      "lat": 30.337,
+      "lon": -97.586,
+      "sources": [
+        {
+          "url": "https://whispervalleyaustin.com/"
+        }
+      ]
+    },
+    {
+      "id": "klamath-falls",
+      "projectName": "City of Klamath Falls District Heating",
+      "state": "Oregon",
+      "city": "Klamath Falls",
+      "system": "GDH",
+      "status": "Operating",
+      "siteType": "Community",
+      "size": "23 buildings + sidewalk/bridge snow-melt (as reported)",
+      "users": "Commercial / public",
+      "ownership": "Municipality owned",
+      "funding": "Mix of local + community development programs (as reported historically)",
+      "emissions": "Unknown",
+      "notes": "Rates historically tied to natural gas price; requires building backup systems (as reported).",
+      "lat": 42.2249,
+      "lon": -121.7817,
+      "sources": [
+        {
+          "url": "https://www.klamathfalls.city/"
+        }
+      ]
+    }
+  ]
+}
